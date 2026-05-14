@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2000s wall - Flexbox</title>
+    
+    <!-- Fuentes de Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        body {
+            background-color: #e0e0e0;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .contenedor-principal {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* -------------------------- */
+        /* ESTILOS CON FLEXBOX */
+        /* -------------------------- */
+
+        /* MENÚ DE NAVEGACIÓN */
+        .cabecera {
+            background-color: #fff;
+            padding: 20px 0;
+            border-bottom: 3px solid #6699cc;
+            margin-bottom: 30px;
+            /* Flexbox */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 28px;
+            color: #967bb6;
+            font-weight: bold;
+        }
+
+        .lista-menu {
+            list-style: none;
+            /* Flexbox */
+            display: flex;
+            gap: 35px;
+        }
+
+        .elemento-menu {
+            font-size: 20px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .elemento-menu:hover {
+            color: #967bb6;
+        }
+
+        /* PORTADA */
+        .portada {
+            background-color: #c9c9e0;
+            padding: 50px 20px;
+            text-align: center;
+            border-radius: 15px;
+            margin-bottom: 50px;
+            /* Flexbox */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .titulo-principal {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 65px;
+            color: #333;
+            letter-spacing: 4px;
+        }
+
+        .texto-descriptivo {
+            font-size: 22px;
+            max-width: 900px;
+        }
+
+        .boton-principal {
+            background-color: #e64c70;
+            color: #fff;
+            padding: 20px 45px;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 32px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .boton-principal:hover {
+            background-color: #c93a5c;
+        }
+
+        /* TARJETAS - FILAS */
+        .titulo-seccion {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 45px;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #333;
+        }
+
+        .fila-tarjetas {
+            /* Flexbox */
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            gap: 35px;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }
+
+        .tarjeta {
+            width: 31%;
+            min-width: 280px;
+            background-color: #fff;
+            border: 4px solid #6699cc;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            /* Flexbox para alinear contenido interno */
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .titulo-categoria {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 30px;
+        }
+
+        .contenedor-imagen {
+            border: 3px solid #6699cc;
+            border-radius: 8px;
+            padding: 8px;
+            background-color: #f8f8f8;
+            height: 220px;
+            /* Flexbox para centrar la imagen */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .imagen-tarjeta {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .titulo-sub {
+            color: #967bb6;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 24px;
+        }
+
+        .texto-tarjeta {
+            color: #444;
+            font-size: 16px;
+            line-height: 1.7;
+            /* Hace que el texto ocupe el espacio restante */
+            flex-grow: 1;
+        }
+
+        /* PIE DE PÁGINA */
+        .pie-pagina {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 25px 0;
+            margin-top: 50px;
+        }
+
+        /* -------------------------- */
+        /* MEDIA QUERIES - RESPONSIVE */
+        /* -------------------------- */
+
+        /* Para tabletas: hasta 992px */
+        @media (max-width: 992px) {
+            .tarjeta {
+                width: 45%;
+            }
+
+            .titulo-principal {
+                font-size: 50px;
+            }
+        }
+
+        /* Para celulares: hasta 768px */
+        @media (max-width: 768px) {
+            .cabecera {
+                flex-direction: column;
+                padding: 15px;
+            }
+
+            .lista-menu {
+                gap: 20px;
+            }
+
+            .titulo-principal {
+                font-size: 38px;
+            }
+
+            .texto-descriptivo {
+                font-size: 18px;
+            }
+
+            .boton-principal {
+                font-size: 24px;
+                padding: 15px 30px;
+            }
+
+            .titulo-seccion {
+                font-size: 35px;
+            }
+
+            .tarjeta {
+                width: 100%;
+                margin: 0;
+            }
+        }
+
+        /* Para celulares chicos: hasta 480px */
+        @media (max-width: 480px) {
+            .titulo-principal {
+                font-size: 30px;
+            }
+
+            .elemento-menu {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor-principal">
+
+        <!-- MENÚ CON FLEXBOX -->
+        <header class="cabecera">
+            <div class="logo">2000s wall</div>
+            <nav>
+                <ul class="lista-menu">
+                    <li class="elemento-menu">sobre nosotros</li>
+                    <li class="elemento-menu">servicios</li>
+                    <li class="elemento-menu">contactos</li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- PORTADA CON FLEXBOX -->
+        <section class="portada">
+            <h1 class="titulo-principal">DE 19-2000 ⚡ A YEAR 3000</h1>
+            <p class="texto-descriptivo">"Un altar digital a las series que te criaron, la música que marcó tus iPods y los posters que llenaban tu habitación."</p>
+            <div class="boton-principal">GO BACK 20 YEARS</div>
+        </section>
+
+        <!-- TARJETAS CON FLEXBOX -->
+        <h2 class="titulo-seccion">-Nuestros servicios-</h2>
+
+        <div class="fila-tarjetas">
+            <!-- Tarjeta Series -->
+            <div class="tarjeta">
+                <h3 class="titulo-categoria">Series</h3>
+                <div class="contenedor-imagen">
+                    <img src="imagenes/skins.jpg" alt="Serie Skins" class="imagen-tarjeta">
+                </div>
+                <h4 class="titulo-sub">Skins</h4>
+                <p class="texto-tarjeta">Brunch en Bristol, drama adolescente y el realismo sucio que te voló la cabeza antes de Euphoria</p>
+            </div>
+
+            <!-- Tarjeta Música -->
+            <div class="tarjeta">
+                <h3 class="titulo-categoria">Musica</h3>
+                <div class="contenedor-imagen">
+                    <img src="imagenes/gorillaz.jpg" alt="Grupo Gorillaz" class="imagen-tarjeta">
+                </div>
+                <p class="texto-tarjeta">Murdoc, 2-D, Noodle y Russel. El futuro de la música llegó en 2D y con los mejores bajos de la década</p>
+            </div>
+
+            <!-- Tarjeta Películas -->
+            <div class="tarjeta">
+                <h3 class="titulo-categoria">Peliculas</h3>
+                <div class="contenedor-imagen">
+                    <img src="imagenes/camprock.jpg" alt="Camp Rock" class="imagen-tarjeta">
+                </div>
+                <p class="texto-tarjeta">CAMP<br>ROCK<br>Campamentos de verano, el debut de Demi y los Jonas Brothers con flequillo. El musical que definió tus tardes de Disney Channel</p>
+            </div>
+        </div>
+
+        <div class="fila-tarjetas">
+            <!-- Tarjeta Estilos -->
+            <div class="tarjeta">
+                <h3 class="titulo-categoria">Estilos</h3>
+                <div class="contenedor-imagen">
+                    <img src="imagenes/emos.jpg" alt="Estilo Emo" class="imagen-tarjeta">
+                </div>
+                <h4 class="titulo-sub">Emo / Y2K / Indie</h4>
+                <p class="texto-tarjeta">Culturas juveniles que marcaron época con su ropa, peinados y forma de ver la vida.</p>
+            </div>
+
+            <!-- Tarjeta Tecnología -->
+            <div class="tarjeta">
+                <h3 class="titulo-categoria">Tecnología</h3>
+                <div class="contenedor-imagen">
+                    <img src="imagenes/y2kglam.jpg" alt="Estilo Y2K Glam" class="imagen-tarjeta">
+                </div>
+                <h4 class="titulo-sub">Tecnología 2000</h4>
+                <p class="texto-tarjeta">Consolas, reproductores y redes sociales que cambiaron la forma de comunicarnos y divertirnos.</p>
+            </div>
+        </div>
+
+        <div class="fila-tarjetas">
+            <!-- Tarjeta Videojuegos -->
+            <div class="tarjeta">
+                <h3 class="titulo-categoria">Videojuegos</h3>
+                <div class="contenedor-imagen">
+                    <img src="imagenes/sims.jpg" alt="Los Sims" class="imagen-tarjeta">
+                </div>
+                <h4 class="titulo-sub">Los Sims</h4>
+                <p class="texto-tarjeta">Vivir en una mansión con el truco motherlode, hablar Simlish y rezar para que no se prenda fuego la cocina.</p>
+            </div>
+
+            <!-- Tarjeta Redes Sociales -->
+            <div class="tarjeta">
+                <h3 class="titulo-categoria">Redes Sociales</h3>
+                <div class="contenedor-imagen">
+                    <img src="imagenes/myspace.jpg" alt="MySpace" class="imagen-tarjeta">
+                </div>
+                <h4 class="titulo-sub">MySpace</h4>
+                <p class="texto-tarjeta">Donde las amistades se definían por ranking. Elige tus favoritos, personaliza tu página con brillo y códigos.</p>
+            </div>
+
+            <!-- Tarjeta Datos -->
+            <div class="tarjeta">
+                <h3 class="titulo-categoria">Sobre mí</h3>
+                <h4 class="titulo-sub">Pilar Safrán</h4>
+                <p class="texto-tarjeta">safranpilar@gmail.com</p>
+            </div>
+        </div>
+
+        <!-- PIE DE PÁGINA -->
+        <footer class="pie-pagina">
+            <p>2000s wall - Todos los derechos reservados</p>
+        </footer>
+
+    </div>
+</body>
+</html>
